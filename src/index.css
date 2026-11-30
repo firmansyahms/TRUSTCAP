@@ -19,7 +19,9 @@ nav{background:var(--card);border-right:1px solid var(--ln);padding:20px 14px;po
 nav .logo{font-weight:800;font-size:1.25rem;color:var(--p);padding:4px 10px}
 nav a{display:block;padding:10px 12px;border-radius:12px;color:var(--mut);text-decoration:none;font-weight:600;margin-bottom:2px}
 nav a.on{background:var(--pl);color:var(--p)}
-main{padding:24px;max-width:1000px;width:100%;min-width:0}
+main{padding:24px clamp(24px,2.5vw,40px);max-width:1280px;width:100%;min-width:0;margin:0 auto}
+/* Layar sangat lebar: konten sedikit lebih lebar & tetap di tengah */
+@media(min-width:1700px){main{max-width:1440px}}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(124,92,214,.08);min-width:0}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
 .stat b{display:block;font-size:1.3rem;font-weight:800;overflow-wrap:anywhere}
