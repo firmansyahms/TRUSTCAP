@@ -1,4 +1,11 @@
-export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+/**
+ * false = animasi SELALU berjalan, walaupun Windows/HP memakai pengaturan "reduce motion"
+ * (keputusan pemilik situs). Ubah ke true untuk kembali menghormati pengaturan sistem —
+ * lalu tambahkan lagi blok @media(prefers-reduced-motion:reduce) di index.css.
+ */
+export const RESPECT_REDUCED_MOTION = false
+
+export const reducedMotion = () => RESPECT_REDUCED_MOTION && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Memberi animasi masuk bertahap (stagger) ke elemen-elemen halaman. */
 export function reveal() {

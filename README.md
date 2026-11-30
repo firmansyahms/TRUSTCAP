@@ -46,7 +46,7 @@ src/
 - Pergantian tema terang/gelap memakai komponen **Magic UI `AnimatedThemeToggler`** (View Transitions API, lingkaran meluas dari tombol). Tema disimpan di localStorage `theme` dan memakai kelas `.dark`.
 - Elemen halaman muncul bertahap, angka menghitung naik, grafik tergambar, cincin skor & bar indikator terisi.
 - Ilustrasi splash tersusun, modal & toast beranimasi.
-- Semua animasi otomatis nonaktif bila sistem memakai pengaturan *reduce motion*.
+- Animasi **tetap berjalan** walau sistem memakai pengaturan *reduce motion* (atur di `RESPECT_REDUCED_MOTION`, `src/lib/motion.ts`).
 
 > Bukan skor kredit resmi dan bukan jaminan persetujuan pembiayaan.
 
