@@ -43,7 +43,9 @@ export default function Home() {
               <b>
                 <Num value={c.ti} f="r" />
               </b>
-              <span className="mut">{S.tx.length} bulan</span>
+              <span className="mut">
+                <Num value={S.tx.length} /> bulan
+              </span>
             </div>
             <div className="card stat">
               <span className="mut">Total pengeluaran</span>

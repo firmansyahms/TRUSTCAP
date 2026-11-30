@@ -1,5 +1,5 @@
 import { calc, insights } from '@/lib/analytics'
-import { avg, cl, cv, J, ml, slope } from '@/lib/format'
+import { avg, cl, cv, ml, slope } from '@/lib/format'
 import { useStore } from '@/lib/store'
 import { Chart } from '@/components/Chart'
 import { Empty, insightLabel } from '@/components/Common'
@@ -101,7 +101,10 @@ export default function Analisis() {
         <div className="card stat">
           <span className="mut">Tren penjualan</span>
           <b>{sl > 0 ? 'Naik' : 'Turun'}</b>
-          <span className="mut">{J(sl)}/bulan</span>
+          <span className="mut">
+            <Num value={sl} f="j" />
+            /bulan
+          </span>
         </div>
       </div>
       <div className="card">

@@ -3,6 +3,7 @@ import { calc, maxP, pmt } from '@/lib/analytics'
 import { now, R } from '@/lib/format'
 import { update, useStore } from '@/lib/store'
 import { toast } from '@/lib/ui'
+import { Num } from '@/components/Num'
 
 export default function Simulasi() {
   const S = useStore()
@@ -61,26 +62,35 @@ export default function Simulasi() {
         <div className="grid">
           <div className="stat">
             <span className="mut">Cicilan per bulan</span>
-            <b>{R(m)}</b>
+            <b>
+              <Num value={m} f="r" />
+            </b>
           </div>
           <div className="stat">
             <span className="mut">Total bunga</span>
-            <b>{R(tot - a)}</b>
+            <b>
+              <Num value={tot - a} f="r" />
+            </b>
           </div>
           <div className="stat">
             <span className="mut">Total pembayaran</span>
-            <b>{R(tot)}</b>
+            <b>
+              <Num value={tot} f="r" />
+            </b>
           </div>
           <div className="stat">
             <span className="mut">Cicilan / arus kas bersih</span>
-            <b>{isFinite(ra) ? Math.round(ra * 100) + '%' : '–'}</b>
+            <b>{isFinite(ra) ? <Num value={ra * 100} f="p" /> : '–'}</b>
           </div>
         </div>
         <p style={{ marginTop: 10 }}>
           Status kemampuan: <span className={'bd ' + st[1]}>{st[0]}</span>
         </p>
         <p>
-          Rekomendasi nominal aman (cicilan ≤30% arus kas bersih): <b>{R(maxP(net * 0.3, r, n))}</b>
+          Rekomendasi nominal aman (cicilan ≤30% arus kas bersih):{' '}
+          <b>
+            <Num value={maxP(net * 0.3, r, n)} f="r" />
+          </b>
         </p>
       </div>
       <div className="row">

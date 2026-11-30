@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { calc, pred } from '@/lib/analytics'
-import { J, now } from '@/lib/format'
+import { now } from '@/lib/format'
 import { update, useStore } from '@/lib/store'
 import { toast } from '@/lib/ui'
 import { Disclaimer, Spinner } from '@/components/Common'
@@ -67,7 +67,7 @@ export default function Skor() {
             transform="rotate(-90 65 65)"
           />
           <text x="65" y="72" textAnchor="middle" fontSize="30" fontWeight="800" fill="var(--ink)">
-            <Num value={c.score} svg />
+            <Num value={c.score} svg delay={200} />
           </text>
         </svg>
         <div>
@@ -85,11 +85,11 @@ export default function Skor() {
             <p>
               <b>{i[0]}</b> <span className="mut">(bobot {i[1]}%)</span>{' '}
               <b style={{ float: 'right' }}>
-                <Num value={i[2]} />
+                <Num value={i[2]} delay={300 + k * 100} />
               </b>
             </p>
             <div className="bar">
-              <i style={{ width: i[2] + '%', animationDelay: (0.3 + k * 0.1).toFixed(1) + 's' }}></i>
+              <i style={{ width: i[2] + '%', animationDelay: (300 + k * 100) / 1000 + 's' }}></i>
             </div>
           </div>
         ))}
@@ -101,7 +101,7 @@ export default function Skor() {
           {up.length ? (
             up.map((i) => (
               <p key={i[0]}>
-                <span className="bd ok">+</span> {i[0]} ({Math.round(i[2])})
+                <span className="bd ok">+</span> {i[0]} (<Num value={i[2]} />)
               </p>
             ))
           ) : (
@@ -113,7 +113,7 @@ export default function Skor() {
           {dn.length ? (
             dn.map((i) => (
               <p key={i[0]}>
-                <span className="bd rk">−</span> {i[0]} ({Math.round(i[2])})
+                <span className="bd rk">−</span> {i[0]} (<Num value={i[2]} />)
               </p>
             ))
           ) : (
@@ -139,7 +139,14 @@ export default function Skor() {
           Risiko keuangan: <span className={'bd ' + riskK}>{pr.risk}</span>
         </p>
         <p>
-          Proyeksi pendapatan 3 bulan: {pr.f.map(J).join(' → ')} ({pr.si >= 0 ? 'tren naik' : 'tren turun'})
+          Proyeksi pendapatan 3 bulan:{' '}
+          {pr.f.map((v, k) => (
+            <Fragment key={k}>
+              {k > 0 && ' → '}
+              <Num value={v} f="j" />
+            </Fragment>
+          ))}{' '}
+          ({pr.si >= 0 ? 'tren naik' : 'tren turun'})
         </p>
         <h3 style={{ marginTop: 12 }}>Peringatan dini dan tindakan</h3>
         {pr.w.map((w, k) => (
