@@ -1,0 +1,43 @@
+# TRUSTCAP – Alternative Credit Scoring Platform
+
+Prototype platform penilaian kredit alternatif untuk UMKM Indonesia. Semua data adalah **simulasi** dan hanya disimpan di browser (localStorage).
+
+Dibangun dengan **Vite + React + TypeScript + Tailwind CSS**. Desain asli dipertahankan apa adanya (Tailwind preflight dimatikan); yang ditambahkan hanya animasi dan pengganti tema terang/gelap.
+
+## Menjalankan
+
+```bash
+npm install
+npm run dev       # buka alamat yang muncul, mis. http://localhost:5173
+npm run build     # hasil produksi di folder dist/
+npm run preview   # mencoba hasil build
+```
+
+## Struktur
+
+```
+src/
+  App.tsx                     routing hash (#home, #skor, ...)
+  index.css                   desain asli + animasi
+  components/
+    ui/animated-theme-toggler.tsx   tombol tema (circular reveal, ala Magic UI)
+    Chart.tsx                 grafik SVG beranimasi
+    Num.tsx                   angka count-up
+    Overlays.tsx              toast & modal
+    Common.tsx                layout (sidebar), komponen kecil
+  lib/
+    analytics.ts              perhitungan skor, prediksi, insight (rule-based)
+    data.ts                   data demo & mitra simulasi
+    store.ts                  state + localStorage (kunci: trustcap_v1)
+    format.ts, motion.ts, ui.ts, utils.ts, types.ts
+  pages/                      satu file per halaman
+```
+
+## Animasi
+
+- Pergantian tema terang/gelap: lingkaran meluas dari tombol (View Transitions API), fallback fade halus.
+- Elemen halaman muncul bertahap, angka menghitung naik, grafik tergambar, cincin skor & bar indikator terisi.
+- Ilustrasi splash tersusun, modal & toast beranimasi.
+- Semua animasi otomatis nonaktif bila sistem memakai pengaturan *reduce motion*.
+
+> Bukan skor kredit resmi dan bukan jaminan persetujuan pembiayaan.

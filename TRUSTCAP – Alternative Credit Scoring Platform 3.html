@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRUSTCAP – Alternative Credit Scoring Platform</title>
+<script>(function(){var t;try{t=localStorage.getItem('trustcap_theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7EF;--card:#fff;--ink:#2A2142;--mut:#6E6587;--p:#7C5CD6;--pl:#EDE7FB;--g:#4FB383;--gl:#E0F4EA;--w:#D9942B;--wl:#FBEFD9;--r:#D2514E;--rl:#FBE3E2;--ln:#E8E1F3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17132A;--card:#221C3A;--ink:#F1ECFF;--mut:#A89FC6;--p:#A58BFF;--pl:#33295A;--g:#6FD3A3;--gl:#1F3B31;--w:#EDB052;--wl:#3D3220;--r:#F07A77;--rl:#44232A;--ln:#352C57;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17132A;--card:#221C3A;--ink:#F1ECFF;--mut:#A89FC6;--p:#A58BFF;--pl:#33295A;--g:#6FD3A3;--gl:#1F3B31;--w:#EDB052;--wl:#3D3220;--r:#F07A77;--rl:#44232A;--ln:#352C57;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,h3{margin:0 0 .4em;line-height:1.2}h1{font-size:2rem;font-weight:800}h2{font-size:1.35rem}h3{font-size:1.05rem}p{margin:.3em 0}
+.mut{color:var(--mut);font-size:.88rem}
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+nav{background:var(--card);border-right:1px solid var(--ln);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+nav .logo{font-weight:800;font-size:1.25rem;color:var(--p);padding:4px 10px 16px}
+nav a{display:block;padding:10px 12px;border-radius:12px;color:var(--mut);text-decoration:none;font-weight:600;margin-bottom:2px}
+nav a.on{background:var(--pl);color:var(--p)}
+main{padding:24px;max-width:1000px;width:100%}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(124,92,214,.08)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stat b{display:block;font-size:1.3rem;font-weight:800}
+.stat b,[data-n]{font-variant-numeric:tabular-nums}
+.btn{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--p);color:#fff}
+.btn.s{background:var(--pl);color:var(--p)}.btn.g{background:var(--g);color:#0d2b1d}.btn.o{background:none;border:1px solid var(--ln);color:var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{display:block;font-weight:600;font-size:.88rem;margin:10px 0 4px}
+input,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{padding:0;accent-color:var(--p)}
+.f2{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.bd{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
+.ok{background:var(--gl);color:var(--g)}.wn{background:var(--wl);color:var(--w)}.rk{background:var(--rl);color:var(--r)}.pp{background:var(--pl);color:var(--p)}
+.bar{height:9px;background:var(--pl);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p);border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--ln)}
+.scroll{overflow-x:auto}
+.note{background:var(--wl);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:.85rem;border:1px solid var(--w)}
+.hero{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--pl),var(--bg) 60%);position:relative;overflow:hidden}
+.hero .in{max-width:560px;text-align:center;position:relative;z-index:1}
+.logoBig{font-size:2.6rem;font-weight:800;color:var(--p);letter-spacing:-1px}
+.wrap{max-width:520px;margin:0 auto;padding:24px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;z-index:50;display:none;max-width:90vw}
+#modal{position:fixed;inset:0;background:rgba(20,10,40,.55);display:none;place-items:center;z-index:40;padding:16px}
+#modal .card{max-width:560px;width:100%;max-height:85vh;overflow:auto;margin:0}
+pre{white-space:pre-wrap;font:inherit;font-size:.85rem}
+.sp{display:inline-block;width:14px;height:14px;border:2px solid var(--p);border-top-color:transparent;border-radius:50%;animation:r .7s linear infinite;vertical-align:-2px}@keyframes r{to{transform:rotate(360deg)}}
+
+/* ===== Theme toggler (animated, circular reveal) ===== */
+.tt{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:35;width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--p);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 8px 24px rgba(42,33,66,.18);transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s}
+.tt:hover{transform:translateY(-2px) scale(1.07);box-shadow:0 12px 28px rgba(124,92,214,.32)}
+.tt:active{transform:scale(.9)}
+.tt:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+.tt svg{transition:transform .7s cubic-bezier(.4,0,.2,1);transform:rotate(90deg)}
+.tt .core{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.tt .bite{transition:transform .7s cubic-bezier(.4,0,.2,1);transform:translate(10px,-10px)}
+.tt .rays{transform-box:view-box;transform-origin:12px 12px;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .45s ease}
+:root[data-theme="light"] .tt svg{transform:rotate(-25deg)}
+:root[data-theme="light"] .tt .core{transform:scale(1.7)}
+:root[data-theme="light"] .tt .bite{transform:translate(0,0)}
+:root[data-theme="light"] .tt .rays{opacity:0;transform:rotate(-90deg) scale(.4)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease,stroke .45s ease!important}
+
+/* ===== Page & micro-interactions ===== */
+@keyframes up{from{opacity:0;transform:translateY(16px) scale(.985)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes fadeout{to{opacity:0}}
+.rv{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 55ms)}
+.card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.grid>.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(124,92,214,.16)}
+.btn{transition:transform .18s ease,box-shadow .25s ease,filter .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(124,92,214,.28);filter:brightness(1.05)}
+.btn:active{transform:translateY(0) scale(.97);box-shadow:none}
+.btn:disabled{transform:none;box-shadow:none;cursor:wait;opacity:.85}
+nav a{transition:background-color .25s,color .25s,transform .25s}
+nav a:not(.on):hover{background:var(--bg);color:var(--ink);transform:translateX(4px)}
+@keyframes navon{from{background:transparent;color:var(--mut)}}
+nav a.on{animation:navon .4s ease}
+input,select{transition:border-color .2s,box-shadow .2s}
+input:not([type=range]):not([type=checkbox]):focus,select:focus{border-color:var(--p);box-shadow:0 0 0 4px var(--pl)}
+
+/* charts */
+@keyframes draw{from{stroke-dashoffset:1.05}}
+.cl{stroke-dasharray:1 2;animation:draw 1.2s cubic-bezier(.6,.05,.3,1) backwards}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.cd{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,.9,.3,1.5) backwards;transition:transform .2s}
+.cd:hover{transform:scale(1.7)}
+@keyframes grow{from{transform:scaleY(0)}}
+.cb{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.8,.2,1) backwards;transition:opacity .2s}
+.cb:hover{opacity:.75}
+@keyframes ring{from{stroke-dasharray:0 339.3}}
+.ring{animation:ring 1.4s cubic-bezier(.3,.7,.2,1) .25s backwards}
+@keyframes fill{from{width:0}}
+.bar i{animation:fill 1s cubic-bezier(.3,.7,.2,1) backwards}
+
+/* splash */
+.blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:var(--p);opacity:.2;top:-90px;left:-80px}
+.b2{width:280px;height:280px;background:var(--g);opacity:.18;bottom:-70px;right:-60px;animation-duration:19s;animation-delay:-5s}
+.b3{width:200px;height:200px;background:var(--w);opacity:.14;top:40%;left:62%;animation-duration:22s;animation-delay:-9s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.shine{background:linear-gradient(100deg,var(--p) 20%,var(--g) 50%,var(--p) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.house .h-base{transform-box:fill-box;transform-origin:50% 100%;animation:grow .6s cubic-bezier(.2,.8,.2,1) .25s backwards}
+.house .h-roof{transform-box:fill-box;transform-origin:50% 100%;animation:roof .7s cubic-bezier(.2,.9,.3,1.3) .45s backwards}
+@keyframes roof{from{transform:translateY(-24px);opacity:0}}
+.house .h-door{transform-box:fill-box;transform-origin:50% 100%;animation:grow .5s cubic-bezier(.2,.9,.3,1.4) .85s backwards}
+.house .h-win{animation:fadein .5s ease 1s backwards}
+.house .bob{animation:bob 4.5s ease-in-out 1.5s infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+
+/* modal & toast */
+#modal{animation:fadein .22s ease}
+#modal .card{animation:pop2 .35s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes pop2{from{opacity:0;transform:translateY(14px) scale(.94)}}
+#modal.out{animation:fadeout .2s ease forwards}
+#modal.out .card{animation:popout .2s ease forwards}
+@keyframes popout{to{opacity:0;transform:translateY(8px) scale(.96)}}
+#toast{animation:toastin .4s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,18px) scale(.94)}}
+#toast.out{animation:toastout .25s ease forwards}
+@keyframes toastout{to{opacity:0;transform:translate(-50%,10px)}}
+
+@media(max-width:800px){.shell{display:block}nav{position:sticky;top:0;height:auto;z-index:10;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--ln)}nav .logo{display:none}nav a{white-space:nowrap;margin:0 2px}nav a:not(.on):hover{transform:none}main{padding:16px 16px 88px}.wrap{padding-bottom:88px}#toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div id="app"></div><div id="toast" role="status"></div><div id="modal"></div>
+<button id="tt" class="tt" type="button" aria-label="Ganti tema" title="Ganti tema">
+ <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+  <mask id="ttm"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="17" cy="7" r="6" fill="#000"/></mask>
+  <g mask="url(#ttm)"><circle class="core" cx="12" cy="12" r="5" fill="currentColor"/></g>
+  <g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6" y2="6"/><line x1="18" y1="18" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6" y2="18"/><line x1="18" y1="6" x2="19.4" y2="4.6"/></g>
+ </svg>
+</button>
+<script>
+const K='trustcap_v1',$=s=>document.querySelector(s),app=$('#app');
+const blank=()=>({user:null,users:[],prof:null,src:{},tx:[],hist:{score:[],sim:[],prof:[]},consent:true});
+let S=blank();try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>a.length?sum(a)/a.length:0,sd=a=>{const m=avg(a);return Math.sqrt(avg(a.map(x=>(x-m)**2)))},cl=(x,a=0,b=100)=>Math.max(a,Math.min(b,x)),cv=a=>avg(a)?sd(a)/avg(a):1;
+const slope=a=>{const n=a.length;if(n<2)return 0;const mx=(n-1)/2,my=avg(a);let u=0,d=0;a.forEach((y,i)=>{u+=(i-mx)*(y-my);d+=(i-mx)**2});return u/d};
+const R=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),J=n=>(n/1e6).toFixed(1).replace('.',',')+' jt',MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const ml=m=>MN[+m.slice(5)-1]+' '+m.slice(2,4),hs=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return h},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),now=()=>new Date().toLocaleString('id-ID');
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(t,ms=2600){const e=$('#toast');e.textContent=t;e.classList.remove('out');e.style.display='block';e.style.animation='none';void e.offsetWidth;e.style.animation='';clearTimeout(toast.t);clearTimeout(toast.h);toast.t=setTimeout(()=>{e.classList.add('out');toast.h=setTimeout(()=>{e.style.display='none';e.classList.remove('out')},250)},ms)}
+function modal(h){const m=$('#modal');clearTimeout(modal.t);m.classList.remove('out');m.innerHTML='<div class="card" role="dialog">'+h+'<div class="row" style="margin-top:12px"><button class="btn s" data-a="close">Tutup</button></div></div>';m.style.display='grid'}
+function closeModal(){const m=$('#modal');if(RM()){m.style.display='none';return}m.classList.add('out');clearTimeout(modal.t);modal.t=setTimeout(()=>{m.style.display='none';m.classList.remove('out')},200)}
+const monthsBack=n=>{const d=new Date(),o=[];for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);o.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}return o};
+const DEMO={prof:{biz:'Tahuku',owner:'Rina Wulandari',type:'Kuliner',loc:'Malang, Jawa Timur',years:3,rev:25e6,exp:17e6,trx:350,emp:4,legal:'NIB'},
+ i:[22.8,24,24.6,25.4,26,27.2],o:[16.2,16.5,17,17.2,17.4,17.7],n:[315,330,345,355,370,385]};
+const demoTx=()=>monthsBack(6).map((m,k)=>({m,in:DEMO.i[k]*1e6,out:DEMO.o[k]*1e6,n:DEMO.n[k],src:'demo'}));
+// ---- analytics (rule-based, transparan) ----
+function calc(){if(!S.prof||S.tx.length<3)return null;const t=S.tx,I=t.map(x=>x.in),O=t.map(x=>x.out),N=t.map(x=>x.n),ai=avg(I),ao=avg(O),net=ai-ao,p=S.prof;
+ const lg={'Belum terdaftar':0,'NIB':25,'NIB + NPWP':35,'Badan usaha':40}[p.legal]||0;
+ const ind=[['Konsistensi transaksi',25,cl((100-cv(N)*300)*.7+Math.min(avg(N)/300,1)*30),'Jaga jumlah transaksi tetap stabil tiap bulan dan tingkatkan volumenya.'],
+ ['Stabilitas pendapatan',25,cl(100-cv(I)*250+Math.max(0,slope(I)/ai)*300),'Kurangi fluktuasi omzet, misalnya lewat pelanggan tetap atau langganan.'],
+ ['Kesehatan arus kas',20,cl((ai-ao)/ai/.4*100),'Tekan pengeluaran agar margin bersih mendekati 40% dari omzet.'],
+ ['Kemampuan pembayaran',20,cl(t.filter(x=>x.in>x.out).length/t.length*50+Math.min(net/(.25*ai),1)*50),'Pastikan arus kas bersih positif setiap bulan dan sisihkan dana cadangan.'],
+ ['Stabilitas operasional',10,cl(Math.min(+p.years/5,1)*40+lg+Math.min(+p.emp/5,1)*20),'Lengkapi legalitas (NIB/NPWP) dan jaga kesinambungan operasional.']];
+ const score=Math.round(sum(ind.map(i=>i[1]*i[2]/100)));
+ const cat=score>=80?['Sangat Baik','ok']:score>=65?['Baik','pp']:score>=50?['Perlu Perhatian','wn']:['Risiko Tinggi','rk'];
+ return{ind,score,cat,ai,ao,net,I,O,N,ti:sum(I),to:sum(O),ratio:ao/ai}}
+function pred(){const c=calc();if(!c)return null;const{I,N,ratio}=c,si=slope(I),sn=slope(N),L=S.tx.length,w=[];
+ const f=[1,2,3].map(k=>Math.max(0,I[L-1]+si*k)),dn=(N[L-1]-avg(N))/avg(N);
+ if(si<0)w.push(['rk','Tren pendapatan menurun sekitar '+J(-si)+' per bulan.','Tinjau produk/penjualan yang melemah dan tambah promosi.']);
+ if(dn<-.1)w.push(['wn','Transaksi bulan terakhir '+Math.round(-dn*100)+'% di bawah rata-rata.','Aktifkan kembali pelanggan lama dan cek kanal penjualan.']);
+ if(ratio>.85)w.push(['rk','Pengeluaran menyerap '+Math.round(ratio*100)+'% omzet; ruang aman tipis.','Kurangi biaya tidak esensial sebelum mengambil pembiayaan.']);
+ if(cv(I)>.2)w.push(['wn','Omzet berfluktuasi tinggi (variasi '+Math.round(cv(I)*100)+'%).','Siapkan dana cadangan minimal 2 bulan pengeluaran.']);
+ if(!w.length)w.push(['ok','Tidak ada peringatan dini pada data saat ini.','Pertahankan pola usaha dan pantau setiap bulan.']);
+ return{f,w,si,sn,risk:w.some(x=>x[0]=='rk')?'Tinggi':w.some(x=>x[0]=='wn')?'Sedang':'Rendah'}}
+function insights(){const c=calc();if(!c)return[];const o=[],m=1-c.ratio,sl=slope(c.I);
+ o.push(m>=.3?['ok','Margin bersih '+Math.round(m*100)+'% tergolong sehat.']:m>=.15?['wn','Margin bersih '+Math.round(m*100)+'%; ada ruang efisiensi.']:['rk','Margin bersih hanya '+Math.round(m*100)+'%; arus kas rawan.']);
+ o.push(sl>0?['ok','Omzet tumbuh rata-rata '+J(sl)+' per bulan.']:['wn','Omzet belum menunjukkan pertumbuhan.']);
+ o.push(cv(c.N)<.12?['ok','Frekuensi transaksi konsisten antarbulan.']:['wn','Frekuensi transaksi cukup bervariasi.']);
+ if(S.prof.legal=='Belum terdaftar')o.push(['wn','Daftarkan NIB agar lebih mudah memenuhi syarat mitra pembiayaan.']);return o}
+const pmt=(P,r,n)=>r?P*r/(1-Math.pow(1+r,-n)):P/n,maxP=(m,r,n)=>r?m*(1-Math.pow(1+r,-n))/r:m*n;
+// ---- charts (animated) ----
+function chart(lb,ser,type='line'){const W=440,H=180,p=28,n=lb.length,all=ser.flatMap(s=>s.d),mx=Math.max(...all,1)*1.1,mn=type=='bar'?0:Math.min(...all)*.9,Y=v=>H-24-(v-mn)/(mx-mn||1)*(H-44);let g='',cs=['var(--p)','var(--g)','var(--w)'];
+ const fm=v=>mx<1e5?Math.round(v).toLocaleString('id-ID'):R(v);
+ [0,.5,1].forEach(f=>{const y=H-24-f*(H-44);g+=`<line x1="${p}" x2="${W-8}" y1="${y}" y2="${y}" stroke="var(--ln)"/><text x="2" y="${y+3}" font-size="9" fill="var(--mut)">${J(mn+(mx-mn)*f)}</text>`});
+ const gw=(W-p-8)/n;lb.forEach((l,i)=>g+=`<text x="${p+gw*(i+.5)}" y="${H-8}" font-size="9" text-anchor="middle" fill="var(--mut)">${l}</text>`);
+ ser.forEach((s,j)=>{if(type=='bar'){const bw=gw/(ser.length+1);s.d.forEach((v,i)=>g+=`<rect class="cb" style="animation-delay:${(.25+i*.07+j*.04).toFixed(2)}s" x="${p+gw*i+bw*(j+.5)}" y="${Y(v)}" width="${bw}" height="${H-24-Y(v)}" rx="3" fill="${cs[j]}"><title>${lb[i]} · ${s.n}: ${fm(v)}</title></rect>`)}else g+=`<polyline class="cl" pathLength="1" style="animation-delay:${(.25+j*.15).toFixed(2)}s" fill="none" stroke="${cs[j]}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${s.d.map((v,i)=>(p+gw*(i+.5))+','+Y(v)).join(' ')}"/>`+s.d.map((v,i)=>`<circle class="cd" style="animation-delay:${(.35+i*.12).toFixed(2)}s" cx="${p+gw*(i+.5)}" cy="${Y(v)}" r="3" fill="${cs[j]}"><title>${lb[i]} · ${s.n}: ${fm(v)}</title></circle>`).join('')});
+ return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Grafik">${g}</svg><div class="row mut">`+ser.map((s,j)=>`<span><span style="color:${cs[j]}">●</span> ${s.n}</span>`).join('')+'</div>'}
+const empty=(t)=>`<div class="card" style="text-align:center"><h3>Data belum tersedia</h3><p class="mut">${t}</p><a class="btn" href="#connect" style="text-decoration:none;display:inline-block;margin-top:8px">Hubungkan atau tambah data</a></div>`;
+const disc='<div class="note">Model simulasi prototype: bobot dan kategori belum divalidasi dengan data riil. Bukan skor kredit resmi dan bukan jaminan persetujuan. Keputusan pembiayaan sepenuhnya kewenangan lembaga keuangan mitra.</div>';
+// ---- pages ----
+const NAV=[['home','Beranda'],['analisis','Analisis Keuangan'],['skor','Skor Kredit'],['simulasi','Simulasi Pinjaman'],['rekomendasi','Rekomendasi'],['connect','Data Usaha'],['riwayat','Riwayat'],['akun','Profil']];
+const shell=(r,h)=>`<div class="shell"><nav aria-label="Menu utama"><div class="logo">TRUSTCAP</div>${NAV.map(n=>`<a href="#${n[0]}" class="${n[0]==r?'on':''}">${n[1]}</a>`).join('')}</nav><main>${h}</main></div>`;
+let authTab='login';
+const P={
+splash:()=>`<div class="hero"><span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span><span class="blob b3" aria-hidden="true"></span><div class="in"><div class="logoBig"><span class="shine">TRUSTCAP</span></div><p><b>Your Business, Our Trust.</b></p><svg class="house" viewBox="0 0 200 110" width="220" aria-hidden="true"><g class="bob"><rect class="h-base" x="20" y="50" width="160" height="50" rx="8" fill="var(--pl)"/><path class="h-roof" d="M10 52 L100 12 L190 52Z" fill="var(--p)"/><rect class="h-door" x="85" y="68" width="30" height="32" rx="4" fill="var(--g)"/><rect class="h-win" x="35" y="64" width="35" height="20" rx="4" fill="var(--card)"/><rect class="h-win" x="130" y="64" width="35" height="20" rx="4" fill="var(--card)"/></g></svg><p class="mut">Platform penilaian kredit alternatif untuk UMKM Indonesia. Analisis transaksi, arus kas, dan stabilitas usaha untuk membuka akses pembiayaan, tanpa laporan keuangan formal atau agunan besar.</p><div class="row" style="justify-content:center;margin-top:14px"><a class="btn" href="#auth" style="text-decoration:none">Mulai Sekarang</a><button class="btn g" data-a="demo">Gunakan Data Demo</button></div><p class="mut" style="margin-top:18px">Prototype dengan data simulasi.</p></div></div>`,
+auth:()=>`<div class="wrap"><div class="logoBig" style="font-size:1.8rem"><span class="shine">TRUSTCAP</span></div><div class="card"><div class="tabs"><button class="btn ${authTab=='login'?'':'s'}" data-a="tab:login">Masuk</button><button class="btn ${authTab=='reg'?'':'s'}" data-a="tab:reg">Daftar</button></div>
+${authTab=='login'?`<form data-f="login"><label>Email</label><input name="email" type="email" required><label>Password</label><input name="pw" type="password" required><div class="row" style="margin-top:14px"><button class="btn">Masuk</button><button type="button" class="btn g" data-a="demo">Gunakan Data Demo</button></div></form>`:
+`<form data-f="reg"><label>Nama pemilik usaha</label><input name="name" required><label>Email</label><input name="email" type="email" required><label>Nomor telepon</label><input name="phone" inputmode="tel" placeholder="08xxxxxxxxxx" required><label>Password (min. 8 karakter)</label><input name="pw" type="password" required><button class="btn" style="margin-top:14px">Daftar</button></form>`}
+<p class="mut" style="margin-top:12px">Autentikasi simulasi untuk prototype di perangkat ini, bukan sistem keamanan produksi. Jangan memasukkan kredensial bank asli.</p></div></div>`,
+onboard:()=>{const p=S.prof||{};const v=k=>esc(p[k]??'');const sel=(k,o)=>o.map(x=>`<option ${p[k]==x?'selected':''}>${x}</option>`).join('');
+ return`<div class="wrap" style="max-width:720px"><h2>Profil Usaha</h2><p class="mut">Data ini dipakai untuk seluruh analisis.</p><form class="card" data-f="prof"><div class="f2"><div><label>Nama usaha</label><input name="biz" value="${v('biz')}" required></div><div><label>Nama pemilik</label><input name="owner" value="${v('owner')||esc(S.user?.name||'')}" required></div><div><label>Jenis usaha</label><select name="type">${sel('type',['Kuliner','Fashion','Retail','Jasa','Perdagangan','Lainnya'])}</select></div><div><label>Lokasi usaha</label><input name="loc" value="${v('loc')}" required></div><div><label>Lama usaha (tahun)</label><input name="years" type="number" min="0" step="0.5" value="${v('years')}" required></div><div><label>Rata-rata omzet bulanan (Rp)</label><input name="rev" type="number" min="1" value="${v('rev')}" required></div><div><label>Rata-rata pengeluaran bulanan (Rp)</label><input name="exp" type="number" min="0" value="${v('exp')}" required></div><div><label>Jumlah transaksi bulanan</label><input name="trx" type="number" min="1" value="${v('trx')}" required></div><div><label>Jumlah karyawan</label><input name="emp" type="number" min="0" value="${v('emp')}" required></div><div><label>Status legalitas</label><select name="legal">${sel('legal',['Belum terdaftar','NIB','NIB + NPWP','Badan usaha'])}</select></div></div><div class="row" style="margin-top:14px"><button class="btn">Simpan profil</button>${S.prof?'<a class="btn s" href="#home" style="text-decoration:none">Kembali</a>':'<button type="button" class="btn g" data-a="demo">Gunakan Data Demo</button>'}</div></form></div>`},
+connect:()=>{const src=[['bank','Rekening Bank','Koneksi simulasi, tanpa kredensial'],['ewallet','E-wallet','Koneksi simulasi, tanpa PIN/OTP'],['pos','Sistem POS','Koneksi simulasi'],['manual','Input Transaksi Manual','Tambahkan data bulanan sendiri']];
+ return`<h2>Hubungkan Data Usaha</h2><p class="mut">Semua koneksi bersifat simulasi. TRUSTCAP tidak pernah meminta PIN, password bank, atau OTP.</p>${!S.prof?'<div class="note">Isi <a href="#onboard">profil usaha</a> terlebih dahulu agar data simulasi sesuai profil Anda.</div>':''}<div class="grid" style="margin-top:12px">${src.map(s=>{const on=S.src[s[0]];return`<div class="card"><h3>${s[1]}</h3><p class="mut">${s[2]}</p><span class="bd ${on?'ok':'pp'}">${on?'Terhubung':'Belum terhubung'}</span><div class="row" style="margin-top:10px">${s[0]=='manual'?'':on?`<button class="btn o" data-a="disc:${s[0]}">Batalkan</button>`:`<button class="btn" data-a="conn:${s[0]}">Hubungkan</button>`}</div></div>`}).join('')}</div>
+<form class="card" data-f="tx"><h3>Tambah Data Transaksi</h3><div class="f2"><div><label>Bulan</label><input name="m" type="month" required></div><div><label>Pemasukan (Rp)</label><input name="in" type="number" min="0" required></div><div><label>Pengeluaran (Rp)</label><input name="out" type="number" min="0" required></div><div><label>Jumlah transaksi</label><input name="n" type="number" min="0" required></div></div><button class="btn" style="margin-top:12px">Tambah data</button></form>
+<div class="card"><div class="row" style="justify-content:space-between"><h3>Riwayat Data Transaksi</h3>${S.tx.length?'<button class="btn o" data-a="cleartx">Hapus semua</button>':''}</div>${S.tx.length?`<div class="scroll"><table><tr><th>Bulan</th><th>Pemasukan</th><th>Pengeluaran</th><th>Transaksi</th><th>Sumber</th></tr>${S.tx.map(x=>`<tr><td>${ml(x.m)}</td><td>${R(x.in)}</td><td>${R(x.out)}</td><td>${x.n}</td><td>${{demo:'Demo',sim:'Simulasi',manual:'Manual'}[x.src]}</td></tr>`).join('')}</table></div>`:'<p class="mut">Belum ada data. Hubungkan sumber atau tambah manual (minimal 3 bulan untuk skor).</p>'}</div>`},
+home:()=>{if(!S.prof)return`<h2>Halo, ${esc(S.user.name)}</h2>${empty('Lengkapi profil usaha untuk memulai.').replace('#connect','#onboard')}`;const c=calc(),p=S.prof,L=S.tx.map(x=>ml(x.m));
+ return`<h2>Halo, ${esc(S.user.name.split(' ')[0])}!</h2><p class="mut">Ringkasan ${esc(p.biz)} · ${p.type} · ${esc(p.loc)} · ${p.years} tahun · ${p.emp} karyawan</p>
+${c?`<div class="grid"><div class="card"><span class="mut">Skor kredit alternatif (simulasi)</span><div class="stat"><b style="font-size:2.4rem"><span data-n="${c.score}">${c.score}</span><small class="mut">/100</small></b></div><span class="bd ${c.cat[1]}">${c.cat[0]}</span></div><div class="card stat"><span class="mut">Total pemasukan</span><b data-n="${c.ti}" data-f="r">${R(c.ti)}</b><span class="mut">${S.tx.length} bulan</span></div><div class="card stat"><span class="mut">Total pengeluaran</span><b data-n="${c.to}" data-f="r">${R(c.to)}</b></div><div class="card stat"><span class="mut">Arus kas bersih</span><b data-n="${c.ti-c.to}" data-f="r" style="color:${c.ti>=c.to?'var(--g)':'var(--r)'}">${R(c.ti-c.to)}</b></div></div>
+<div class="grid"><div class="card"><h3>Transaksi bulanan</h3>${chart(L,[{n:'Jumlah transaksi',d:c.N}])}</div><div class="card"><h3>Tren pertumbuhan usaha</h3>${chart(L,[{n:'Pemasukan',d:c.I}])}</div></div>
+<div class="card"><h3>Notifikasi dan rekomendasi</h3>${insights().map(i=>`<p><span class="bd ${i[0]}">${i[0]=='ok'?'Baik':i[0]=='wn'?'Perhatian':'Risiko'}</span> ${i[1]}</p>`).join('')}<p class="mut">Insight berbasis aturan (rule-based), bukan model AI terlatih.</p></div>`:empty('Skor dan grafik muncul setelah ada minimal 3 bulan data transaksi. Status: Data Belum Cukup.')}`},
+analisis:()=>{const c=calc();if(!c)return`<h2>Analisis Keuangan</h2>${empty('Data Belum Cukup: minimal 3 bulan data transaksi.')}`;const L=S.tx.map(x=>ml(x.m)),N=c.N,cvN=cv(N),mi=c.I.indexOf(Math.max(...c.I)),lo=c.I.indexOf(Math.min(...c.I));
+ return`<h2>Cash Flow Intelligence</h2><div class="grid"><div class="card stat"><span class="mut">Pemasukan</span><b data-n="${c.ti}" data-f="r">${R(c.ti)}</b></div><div class="card stat"><span class="mut">Pengeluaran</span><b data-n="${c.to}" data-f="r">${R(c.to)}</b></div><div class="card stat"><span class="mut">Arus kas bersih</span><b data-n="${c.ti-c.to}" data-f="r">${R(c.ti-c.to)}</b></div><div class="card stat"><span class="mut">Rasio pengeluaran/pemasukan</span><b data-n="${c.ratio*100}" data-f="p">${Math.round(c.ratio*100)}%</b><span class="bd ${c.ratio<.7?'ok':c.ratio<.85?'wn':'rk'}">${c.ratio<.7?'Sehat':c.ratio<.85?'Waspada':'Berisiko'}</span></div></div>
+<div class="grid"><div class="card"><h3>Pemasukan dan pengeluaran</h3>${chart(L,[{n:'Pemasukan',d:c.I},{n:'Pengeluaran',d:c.O}],'bar')}</div><div class="card"><h3>Tren arus kas bersih</h3>${chart(L,[{n:'Arus kas bersih',d:c.I.map((v,i)=>v-c.O[i])}])}</div></div>
+<div class="card"><h3>Insight otomatis</h3>${insights().map(i=>`<p><span class="bd ${i[0]}">${i[0]=='ok'?'Baik':i[0]=='wn'?'Perhatian':'Risiko'}</span> ${i[1]}</p>`).join('')}</div>
+<h2>Digital Business Footprint</h2><div class="grid"><div class="card stat"><span class="mut">Frekuensi transaksi</span><b><span data-n="${avg(N)}">${Math.round(avg(N))}</span>/bulan</b></div><div class="card stat"><span class="mut">Konsistensi transaksi</span><b data-n="${cl(100-cvN*300)}" data-f="p">${Math.round(cl(100-cvN*300))}%</b></div><div class="card stat"><span class="mut">Pola pemasukan</span><b>${L[mi]} tertinggi</b><span class="mut">Terendah: ${L[lo]}</span></div><div class="card stat"><span class="mut">Tren penjualan</span><b>${slope(c.I)>0?'Naik':'Turun'}</b><span class="mut">${J(slope(c.I))}/bulan</span></div></div><div class="card"><h3>Aktivitas usaha</h3>${chart(L,[{n:'Jumlah transaksi',d:N}])}</div>`},
+skor:()=>{const c=calc();if(!c)return`<h2>Skor Kredit Alternatif</h2><div class="card"><span class="bd wn">Data Belum Cukup</span><p>Skor tidak ditampilkan agar tidak menyesatkan. Dibutuhkan profil usaha dan minimal 3 bulan data transaksi.</p><a class="btn" href="#connect" style="text-decoration:none">Lengkapi data</a></div>${disc}`;
+ const pr=pred(),circ=339.3,col={ok:'var(--g)',pp:'var(--p)',wn:'var(--w)',rk:'var(--r)'}[c.cat[1]],up=c.ind.filter(i=>i[2]>=75),dn=c.ind.filter(i=>i[2]<60);
+ return`<h2>Skor Kredit Alternatif</h2><div class="card row" style="gap:24px"><svg viewBox="0 0 130 130" width="150" role="img" aria-label="Skor ${c.score} dari 100"><circle cx="65" cy="65" r="54" fill="none" stroke="var(--pl)" stroke-width="12"/><circle class="ring" cx="65" cy="65" r="54" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c.score/100*circ} ${circ}" transform="rotate(-90 65 65)"/><text data-n="${c.score}" x="65" y="72" text-anchor="middle" font-size="30" font-weight="800" fill="var(--ink)">${c.score}</text></svg><div><span class="bd ${c.cat[1]}">${c.cat[0]}</span><p class="mut">Skor 0–100 · 80+ Sangat Baik · 65–79 Baik · 50–64 Perlu Perhatian · di bawah 50 Risiko Tinggi</p><button class="btn" data-a="rescore">Hitung ulang dan simpan</button></div></div>
+<div class="card"><h3>Rincian indikator</h3>${c.ind.map((i,k)=>`<p><b>${i[0]}</b> <span class="mut">(bobot ${i[1]}%)</span> <b style="float:right" data-n="${i[2]}">${Math.round(i[2])}</b></p><div class="bar"><i style="width:${i[2]}%;animation-delay:${(.3+k*.1).toFixed(1)}s"></i></div>`).join('')}<p class="mut">Skor akhir = jumlah (skor indikator × bobot).</p></div>
+<div class="grid"><div class="card"><h3>Faktor yang meningkatkan</h3>${up.length?up.map(i=>`<p><span class="bd ok">+</span> ${i[0]} (${Math.round(i[2])})</p>`).join(''):'<p class="mut">Belum ada indikator di atas 75.</p>'}</div><div class="card"><h3>Faktor yang menurunkan</h3>${dn.length?dn.map(i=>`<p><span class="bd rk">−</span> ${i[0]} (${Math.round(i[2])})</p>`).join(''):'<p class="mut">Tidak ada indikator di bawah 60.</p>'}</div></div>
+<div class="card"><h3>Rekomendasi perbaikan</h3>${c.ind.filter(i=>i[2]<80).sort((a,b)=>a[2]-b[2]).map(i=>`<p>• <b>${i[0]}:</b> ${i[3]}</p>`).join('')||'<p>Pertahankan performa saat ini.</p>'}</div>
+<h2>Business Stability Prediction</h2><div class="card"><p>Risiko keuangan: <span class="bd ${pr.risk=='Tinggi'?'rk':pr.risk=='Sedang'?'wn':'ok'}">${pr.risk}</span></p><p>Proyeksi pendapatan 3 bulan: ${pr.f.map(J).join(' → ')} (${pr.si>=0?'tren naik':'tren turun'})</p><h3 style="margin-top:12px">Peringatan dini dan tindakan</h3>${pr.w.map(w=>`<p><span class="bd ${w[0]}">${w[0]=='ok'?'Aman':w[0]=='wn'?'Waspada':'Risiko'}</span> ${w[1]}<br><span class="mut">Tindakan: ${w[2]}</span></p>`).join('')}<p class="mut">Metode: regresi linear sederhana dan aturan ambang batas pada data historis. Bukan model machine learning terlatih.</p></div>${disc}`},
+simulasi:()=>{const c=calc(),net=c?Math.round(c.net):(S.prof?S.prof.rev-S.prof.exp:5e6);return`<h2>Financing Simulator</h2><div class="card"><div class="f2"><div><label>Nominal pembiayaan: <b id="l1"></b></label><input type="range" id="amt" min="1000000" max="200000000" step="1000000" value="20000000"></div><div><label>Tenor: <b id="l2"></b></label><input type="range" id="ten" min="3" max="60" step="1" value="12"></div><div><label>Bunga efektif per tahun: <b id="l3"></b></label><input type="range" id="rt" min="6" max="36" step="0.5" value="18"></div><div><label>Arus kas bersih bulanan (Rp)</label><input type="number" id="net" min="0" value="${Math.max(0,net)}"></div></div></div><div class="card" id="simout"></div><div class="row"><button class="btn" data-a="savesim">Simpan simulasi</button></div><p class="mut" style="margin-top:10px">Metode: bunga efektif dengan cicilan anuitas tetap. Estimasi saja; ketentuan sebenarnya ditetapkan lembaga pembiayaan.</p>`}
+,rekomendasi:()=>{const c=calc();if(!c)return`<h2>Financing Match</h2>${empty('Data Belum Cukup untuk mencocokkan pembiayaan.')}`;const p=S.prof,lv={'Belum terdaftar':0,'NIB':1,'NIB + NPWP':2,'Badan usaha':3}[p.legal],cap=maxP(c.net*.3,.18/12,12);
+ return`<h2>Financing Match</h2><p class="mut">Mitra berikut adalah label simulasi. Tidak ada klaim kerja sama dengan lembaga nyata. Kapasitas indikatif TRUSTCAP: sekitar <b>${R(cap)}</b> (tenor 12 bulan, cicilan ≤30% arus kas bersih).</p>${PART.map((x,i)=>{let f=c.score>=x.s?60+(c.score-x.s)*1.5:c.score/x.s*50;if(lv<x.l)f-=20;if(+p.years<x.y)f-=15;f=Math.round(cl(f,5,98));return`<div class="card"><div class="row" style="justify-content:space-between"><h3>${x.n}</h3><span class="bd ${f>=70?'ok':f>=50?'wn':'rk'}">Kesesuaian ${f}%</span></div><p class="mut">${x.t} · ${x.j}</p><p>Kisaran: ${J(x.a)} – ${J(x.b)} · Tenor ${x.tn}</p><div class="row"><button class="btn s" data-a="detail:${i}">Lihat Detail</button><button class="btn" data-a="apply:${i}">Ajukan melalui Mitra (Simulasi)</button></div></div>`}).join('')}${disc}`},
+riwayat:()=>{const h=S.hist,li=(a,f)=>a.length?a.slice().reverse().map(f).join(''):'<p class="mut">Belum ada riwayat.</p>';return`<h2>Riwayat dan Laporan</h2><div class="card"><h3>Riwayat analisis kredit</h3>${li(h.score,x=>`<p>${x.t} · skor <b>${x.s}</b> (${x.c})</p>`)}</div><div class="card"><h3>Riwayat simulasi pembiayaan</h3>${li(h.sim,x=>`<p>${x.t} · ${x.x}</p>`)}</div><div class="card"><h3>Riwayat perubahan profil</h3>${li(h.prof,x=>`<p>${x.t} · ${x.x}</p>`)}</div><div class="card"><h3>Laporan keuangan</h3><p class="mut">Ringkasan laporan dari data yang tersimpan.</p><button class="btn" data-a="report">Buka laporan</button></div>`},
+akun:()=>{const p=S.prof;return`<h2>Profil dan Pengaturan</h2><div class="grid"><div class="card"><h3>Informasi pengguna</h3><p>${esc(S.user.name)}<br>${esc(S.user.email)}<br>${esc(S.user.phone||'-')}</p></div><div class="card"><h3>Informasi usaha</h3>${p?`<p>${esc(p.biz)} · ${p.type}<br>${esc(p.loc)} · ${p.years} tahun<br>Legalitas: ${p.legal}</p>`:'<p class="mut">Belum diisi.</p>'}<a class="btn s" href="#onboard" style="text-decoration:none">Ubah profil usaha</a></div></div><div class="card"><h3>Persetujuan data dan privasi</h3><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" data-a="consent" style="width:auto" ${S.consent?'checked':''}> Saya menyetujui data usaha saya diolah untuk analisis simulasi ini.</label><p class="mut">Kebijakan privasi: seluruh data hanya disimpan di browser perangkat ini (localStorage). Tidak ada data dikirim ke server, tidak ada akses rekening nyata, dan Anda dapat menghapus semua data kapan saja. Model penilaian adalah simulasi dan memiliki keterbatasan.</p></div><div class="row"><button class="btn o" data-a="logout">Keluar</button><button class="btn o" data-a="reset" style="color:var(--r)">Hapus semua data</button></div>`}};
+const PART=[{n:'Bank Contoh A (mitra simulasi)',t:'Bank',j:'Kredit Usaha Rakyat (simulasi)',a:10e6,b:100e6,tn:'12–36 bln',s:75,l:2,y:2,r:'NIB + NPWP, usaha ≥2 tahun, mutasi rekening 6 bulan'},{n:'Koperasi Maju Bersama (mitra simulasi)',t:'Koperasi simpan pinjam',j:'Pinjaman modal kerja anggota',a:2e6,b:30e6,tn:'6–24 bln',s:50,l:0,y:1,r:'Menjadi anggota, usaha ≥1 tahun, identitas pemilik'},{n:'Multi Pembiayaan Contoh (mitra simulasi)',t:'Lembaga pembiayaan',j:'Pembiayaan peralatan usaha',a:15e6,b:200e6,tn:'12–48 bln',s:65,l:1,y:2,r:'NIB, usaha ≥2 tahun, faktur/penawaran peralatan'},{n:'Fintech Lending Contoh (mitra simulasi)',t:'Fintech lending berizin',j:'Pinjaman produktif jangka pendek',a:1e6,b:50e6,tn:'3–12 bln',s:55,l:0,y:1,r:'Data transaksi digital 3 bulan, identitas pemilik'}];
+// ---- simulator ----
+function sim(){const a=+$('#amt').value,n=+$('#ten').value,rt=+$('#rt').value,net=+$('#net').value||0,r=rt/1200,m=pmt(a,r,n),tot=m*n,ra=net>0?m/net:Infinity,st=ra<=.3?['Mampu','ok']:ra<=.4?['Perlu Hati-hati','wn']:['Berisiko','rk'];$('#l1').textContent=R(a);$('#l2').textContent=n+' bulan';$('#l3').textContent=rt+'%';
+ sim.last={a,n,rt,m,ra,st:st[0]};$('#simout').innerHTML=`<div class="grid"><div class="stat"><span class="mut">Cicilan per bulan</span><b>${R(m)}</b></div><div class="stat"><span class="mut">Total bunga</span><b>${R(tot-a)}</b></div><div class="stat"><span class="mut">Total pembayaran</span><b>${R(tot)}</b></div><div class="stat"><span class="mut">Cicilan / arus kas bersih</span><b>${isFinite(ra)?Math.round(ra*100)+'%':'–'}</b></div></div><p style="margin-top:10px">Status kemampuan: <span class="bd ${st[1]}">${st[0]}</span></p><p>Rekomendasi nominal aman (cicilan ≤30% arus kas bersih): <b>${R(maxP(net*.3,r,n))}</b></p>`}
+// ---- animation helpers ----
+function reveal(){if(RM())return;const r=app.querySelector('main')||app.querySelector('.wrap')||app.querySelector('.hero .in');if(!r)return;const L=[];[...r.children].forEach(c=>c.classList.contains('grid')?L.push(...c.children):L.push(c));L.forEach((el,i)=>{el.style.setProperty('--i',Math.min(i,12));el.classList.add('rv')})}
+function countUp(){if(RM())return;app.querySelectorAll('[data-n]').forEach(el=>{const to=+el.dataset.n,f=el.dataset.f;if(!isFinite(to))return;const fmt=v=>{v=Math.round(v)+0;return f=='r'?R(v):f=='p'?v+'%':String(v)},h=el.closest('.rv'),dl=150+(h?(+h.style.getPropertyValue('--i')||0):0)*55,t0=performance.now()+dl,d=1100;el.textContent=fmt(0);const st=t=>{const k=cl((t-t0)/d,0,1),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e);if(k<1&&el.isConnected)requestAnimationFrame(st)};requestAnimationFrame(st)})}
+// ---- theme toggler (circular reveal via View Transitions API) ----
+const TK='trustcap_theme',root=document.documentElement,mqD=matchMedia('(prefers-color-scheme: dark)');
+function setTheme(t){root.setAttribute('data-theme',t);const b=$('#tt'),l=t=='dark'?'Ganti ke mode terang':'Ganti ke mode gelap';b.setAttribute('aria-label',l);b.title=l}
+function toggleTheme(){const b=$('#tt'),next=root.getAttribute('data-theme')=='dark'?'light':'dark',go=()=>{setTheme(next);try{localStorage.setItem(TK,next)}catch(e){}};
+ if(RM()){go();return}
+ if(!document.startViewTransition){root.classList.add('theme-fade');go();clearTimeout(toggleTheme.t);toggleTheme.t=setTimeout(()=>root.classList.remove('theme-fade'),500);return}
+ const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ const vt=document.startViewTransition(go);
+ vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}
+setTheme(root.getAttribute('data-theme')||'light');
+$('#tt').addEventListener('click',toggleTheme);
+mqD.addEventListener?.('change',e=>{let s=null;try{s=localStorage.getItem(TK)}catch(x){}if(!s)setTheme(e.matches?'dark':'light')});
+// ---- events ----
+document.addEventListener('input',e=>{if(e.target.closest('#amt,#ten,#rt,#net'))sim()});
+document.addEventListener('change',e=>{if(e.target.dataset.a=='consent'){S.consent=e.target.checked;save();toast(S.consent?'Persetujuan disimpan':'Persetujuan dicabut')}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#modal').style.display=='grid')closeModal()});
+document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(!f)return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+ if(f=='reg'){if(d.pw.length<8)return toast('Password minimal 8 karakter.');if(!/^(\+62|0)8\d{7,12}$/.test(d.phone.replace(/[\s-]/g,'')))return toast('Nomor telepon tidak valid. Contoh: 081234567890');if(S.users.some(u=>u.email==d.email))return toast('Email sudah terdaftar. Silakan masuk.');
+  const u={name:d.name.trim(),email:d.email,phone:d.phone,ph:hs(d.pw)};S.users.push(u);S.user={name:u.name,email:u.email,phone:u.phone};save();toast('Pendaftaran berhasil. Selamat datang!');location.hash='onboard'}
+ if(f=='login'){const u=S.users.find(u=>u.email==d.email&&u.ph==hs(d.pw));if(!u)return toast('Email atau password salah.');S.user={name:u.name,email:u.email,phone:u.phone};save();location.hash=S.prof?'home':'onboard';render()}
+ if(f=='prof'){const o=S.prof,p={...d};['years','rev','exp','trx','emp'].forEach(k=>p[k]=+d[k]);if(p.exp>p.rev*3)return toast('Pengeluaran tampak tidak wajar dibanding omzet. Periksa angka.');
+  const ch=o?Object.keys(p).filter(k=>o[k]!=p[k]).map(k=>k):[];S.hist.prof.push({t:now(),x:o?(ch.length?'Mengubah: '+ch.join(', '):'Tidak ada perubahan'):'Profil usaha dibuat'});S.prof=p;save();toast('Profil usaha tersimpan.');location.hash=S.tx.length?'home':'connect';render()}
+ if(f=='tx'){const x={m:d.m,in:+d.in,out:+d.out,n:+d.n,src:'manual'};S.tx=S.tx.filter(t=>t.m!=x.m).concat(x).sort((a,b)=>a.m<b.m?-1:1);S.src.manual=true;save();toast('Data transaksi ditambahkan.');render()}});
+document.addEventListener('click',e=>{if(e.target.id=='modal')return closeModal();const b=e.target.closest('[data-a]');if(!b||b.type=='checkbox')return;const[a,k]=b.dataset.a.split(':');
+ if(a=='close')closeModal();
+ if(a=='tab'){authTab=k;render()}
+ if(a=='demo'){const u=S.users.find(u=>u.email=='demo@trustcap.id');if(!u)S.users.push({name:'Rina Wulandari',email:'demo@trustcap.id',phone:'081234567890',ph:hs('demo1234')});S.user={name:'Rina Wulandari',email:'demo@trustcap.id',phone:'081234567890'};S.prof={...DEMO.prof};S.tx=demoTx();S.src={bank:true,pos:true};S.hist.prof.push({t:now(),x:'Data demo dimuat (bukan data bisnis nyata)'});save();toast('Data demo dimuat. Ini bukan data bisnis nyata.');location.hash='home';render()}
+ if(a=='conn'){b.innerHTML='<span class="sp"></span> Menghubungkan…';b.disabled=true;setTimeout(()=>{S.src[k]=true;if(S.prof&&S.tx.length<3){const L=monthsBack(6),r=S.prof,g=[.93,.96,.98,1,1.03,1.06];S.tx=L.map((m,i)=>({m,in:r.rev*g[i],out:r.exp*(.95+i*.01),n:Math.round(r.trx*g[i]),src:'sim'}))}save();toast('Terhubung (simulasi). Data contoh dibuat dari profil Anda.');render()},900)}
+ if(a=='disc'){delete S.src[k];if(!Object.keys(S.src).length)S.tx=S.tx.filter(x=>x.src=='manual');save();toast('Koneksi dibatalkan.');render()}
+ if(a=='cleartx'){S.tx=[];S.src={};save();toast('Data transaksi dihapus.');render()}
+ if(a=='rescore'){const c=calc();b.innerHTML='<span class="sp"></span> Menghitung…';setTimeout(()=>{S.hist.score.push({t:now(),s:c.score,c:c.cat[0]});save();toast('Skor dihitung ulang dan disimpan ke riwayat.');render()},900)}
+ if(a=='savesim'){const s=sim.last;S.hist.sim.push({t:now(),x:`${R(s.a)}, ${s.n} bln, ${s.rt}% → cicilan ${R(s.m)} (${s.st})`});save();toast('Simulasi disimpan.')}
+ if(a=='detail'){const x=PART[k];modal(`<h3>${x.n}</h3><p>${x.t} · ${x.j}</p><p>Kisaran ${R(x.a)} – ${R(x.b)}, tenor ${x.tn}</p><p><b>Persyaratan:</b> ${x.r}</p><p class="mut">Label mitra simulasi; bukan lembaga nyata. Persyaratan ilustratif.</p>`)}
+ if(a=='apply'){const x=PART[k];S.hist.sim.push({t:now(),x:'Pengajuan simulasi ke '+x.n});save();modal(`<h3>Pengajuan simulasi tercatat</h3><p>Ini hanya simulasi: tidak ada data dikirim dan tidak ada dana disalurkan. Persetujuan pembiayaan nyata tetap menjadi kewenangan lembaga keuangan.</p>`)}
+ if(a=='report'){const c=calc();if(!c)return toast('Data Belum Cukup untuk laporan.');const t=`LAPORAN TRUSTCAP (SIMULASI)\nUsaha: ${S.prof.biz} (${S.prof.type}), ${S.prof.loc}\nDibuat: ${now()}\n\nPeriode: ${S.tx.length} bulan\nTotal pemasukan: ${R(c.ti)}\nTotal pengeluaran: ${R(c.to)}\nArus kas bersih: ${R(c.ti-c.to)}\nRasio pengeluaran: ${Math.round(c.ratio*100)}%\n\nSkor alternatif: ${c.score}/100 (${c.cat[0]})\n${c.ind.map(i=>`- ${i[0]} (${i[1]}%): ${Math.round(i[2])}`).join('\n')}\n\nCatatan: model simulasi prototype, bukan skor kredit resmi, bukan jaminan persetujuan.`;window._rep=t;modal(`<h3>Laporan</h3><pre>${esc(t)}</pre><button class="btn" data-a="copy" style="margin-top:8px">Salin laporan</button>`)}
+ if(a=='copy'){try{navigator.clipboard.writeText(window._rep).then(()=>toast('Laporan disalin.'),()=>toast('Gagal menyalin. Blok teks secara manual.'))}catch(x){toast('Gagal menyalin. Blok teks secara manual.')}}
+ if(a=='logout'){S.user=null;save();location.hash='splash';render();toast('Anda telah keluar.')}
+ if(a=='reset'){if(confirm('Hapus semua data TRUSTCAP di perangkat ini?')){S=blank();save();location.hash='splash';render()}}});
+function render(){let r=location.hash.slice(1)||'splash';if(!S.user&&!['splash','auth'].includes(r))r='auth';if(S.user&&['splash','auth'].includes(r))r=S.prof?'home':'onboard';if(!P[r])r='home';
+ app.innerHTML=['splash','auth','onboard'].includes(r)?P[r]():shell(r,P[r]());if(r=='simulasi')sim();scrollTo(0,0);reveal();countUp()}
+addEventListener('hashchange',render);render();
+</script></body></html>
