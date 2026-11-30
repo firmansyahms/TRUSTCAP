@@ -102,10 +102,10 @@ nav a.on{animation:navon .4s ease}
 @keyframes grow{from{transform:scaleY(0)}}
 .cb{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.8,.2,1) backwards;transition:opacity .2s}
 @keyframes sring{from{stroke-dasharray:0 339.3}}
-/* 5 detik & ease-out cubic: sinkron dengan angka yang menghitung (COUNT_MS di Num.tsx) */
-.sring{animation:sring 5s cubic-bezier(.33,1,.68,1) .2s backwards}
+/* 3 detik & ease-out cubic: sinkron dengan angka yang menghitung (COUNT_MS di Num.tsx) */
+.sring{animation:sring 3s cubic-bezier(.33,1,.68,1) .2s backwards}
 @keyframes fill{from{width:0}}
-.bar i{animation:fill 5s cubic-bezier(.33,1,.68,1) backwards}
+.bar i{animation:fill 3s cubic-bezier(.33,1,.68,1) backwards}
 
 /* Ilustrasi splash */
 .house .h-base{transform-box:fill-box;transform-origin:50% 100%;animation:grow .6s cubic-bezier(.2,.8,.2,1) .25s backwards}

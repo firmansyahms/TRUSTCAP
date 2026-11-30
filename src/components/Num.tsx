@@ -3,7 +3,7 @@ import { cl, J, R } from '@/lib/format'
 import { reducedMotion } from '@/lib/motion'
 
 /** Durasi animasi hitung dari 0 saat halaman dibuka (ms). Samakan dengan CSS .sring & .bar i. */
-export const COUNT_MS = 5000
+export const COUNT_MS = 3000
 /** Durasi saat nilai berubah (mis. slider simulasi digeser). */
 const UPDATE_MS = 500
 
@@ -15,7 +15,7 @@ const fmt = (v: number, f: Fmt) => {
 }
 
 /**
- * Angka yang menghitung naik dari 0 ke nilainya (5 detik) saat halaman dibuka,
+ * Angka yang menghitung naik dari 0 ke nilainya (3 detik) saat halaman dibuka,
  * lalu beranimasi singkat setiap kali nilainya berubah.
  * f: 'r' Rupiah · 'p' persen · 'j' juta (jt) · 'i' bilangan bulat
  */
