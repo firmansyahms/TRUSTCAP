@@ -13,6 +13,14 @@ npm run build     # hasil produksi di folder dist/
 npm run preview   # mencoba hasil build
 ```
 
+## Deploy (GitHub Pages)
+
+Proyek ini **harus di-build** dulu; `index.html` di root hanya untuk development. Workflow
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) otomatis menjalankan `npm run build`
+dan memublikasikan folder `dist/` setiap ada push ke `main`.
+
+Satu kali saja: buka **Settings → Pages → Build and deployment → Source** dan pilih **GitHub Actions**.
+
 ## Struktur
 
 ```
