@@ -28,7 +28,7 @@ src/
   App.tsx                     routing hash (#home, #skor, ...)
   index.css                   desain asli + animasi
   components/
-    ui/animated-theme-toggler.tsx   tombol tema (circular reveal, ala Magic UI)
+    ui/animated-theme-toggler.tsx   komponen asli Magic UI (registry @magicui)
     Chart.tsx                 grafik SVG beranimasi
     Num.tsx                   angka count-up
     Overlays.tsx              toast & modal
@@ -43,9 +43,16 @@ src/
 
 ## Animasi
 
-- Pergantian tema terang/gelap: lingkaran meluas dari tombol (View Transitions API), fallback fade halus.
+- Pergantian tema terang/gelap memakai komponen **Magic UI `AnimatedThemeToggler`** (View Transitions API, lingkaran meluas dari tombol). Tema disimpan di localStorage `theme` dan memakai kelas `.dark`.
 - Elemen halaman muncul bertahap, angka menghitung naik, grafik tergambar, cincin skor & bar indikator terisi.
 - Ilustrasi splash tersusun, modal & toast beranimasi.
 - Semua animasi otomatis nonaktif bila sistem memakai pengaturan *reduce motion*.
 
 > Bukan skor kredit resmi dan bukan jaminan persetujuan pembiayaan.
+
+## Responsif
+
+- Desktop: sidebar kiri. Tablet (≤1024px): sidebar lebih ramping.
+- Ponsel (≤800px): menu jadi bar atas yang bisa digeser, tab aktif otomatis terlihat, tombol tema di ujung kanan.
+- Ponsel kecil (≤560px): kartu & grid lebih rapat, tombol selebar kartu, grafik dengan teks lebih besar,
+  tabel bisa digeser, modal menjadi *bottom sheet*, input 16px (iOS tidak auto-zoom).

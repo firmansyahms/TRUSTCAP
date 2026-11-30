@@ -31,7 +31,7 @@ export default function Home() {
             <div className="card">
               <span className="mut">Skor kredit alternatif (simulasi)</span>
               <div className="stat">
-                <b style={{ fontSize: '2.4rem' }}>
+                <b className="score-big">
                   <Num value={c.score} />
                   <small className="mut">/100</small>
                 </b>

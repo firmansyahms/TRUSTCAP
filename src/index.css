@@ -3,25 +3,26 @@
 @tailwind utilities;
 
 /* =========================================================
-   DESAIN ASLI TRUSTCAP (tidak diubah)
+   DESAIN ASLI TRUSTCAP (warna & bentuk tidak diubah)
    ========================================================= */
 :root{--bg:#FBF7EF;--card:#fff;--ink:#2A2142;--mut:#6E6587;--p:#7C5CD6;--pl:#EDE7FB;--g:#4FB383;--gl:#E0F4EA;--w:#D9942B;--wl:#FBEFD9;--r:#D2514E;--rl:#FBE3E2;--ln:#E8E1F3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17132A;--card:#221C3A;--ink:#F1ECFF;--mut:#A89FC6;--p:#A58BFF;--pl:#33295A;--g:#6FD3A3;--gl:#1F3B31;--w:#EDB052;--wl:#3D3220;--r:#F07A77;--rl:#44232A;--ln:#352C57;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#17132A;--card:#221C3A;--ink:#F1ECFF;--mut:#A89FC6;--p:#A58BFF;--pl:#33295A;--g:#6FD3A3;--gl:#1F3B31;--w:#EDB052;--wl:#3D3220;--r:#F07A77;--rl:#44232A;--ln:#352C57;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+/* Mode gelap: dikendalikan kelas .dark dari Magic UI AnimatedThemeToggler */
+:root.dark{--bg:#17132A;--card:#221C3A;--ink:#F1ECFF;--mut:#A89FC6;--p:#A58BFF;--pl:#33295A;--g:#6FD3A3;--gl:#1F3B31;--w:#EDB052;--wl:#3D3220;--r:#F07A77;--rl:#44232A;--ln:#352C57;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
-h1,h2,h3{margin:0 0 .4em;line-height:1.2}h1{font-size:2rem;font-weight:800}h2{font-size:1.35rem}h3{font-size:1.05rem}p{margin:.3em 0}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{margin:0 0 .4em;line-height:1.2}h1{font-size:2rem;font-weight:800}h2{font-size:clamp(1.15rem,1rem + 1vw,1.35rem)}h3{font-size:1.05rem}p{margin:.3em 0}
 .mut{color:var(--mut);font-size:.88rem}
-.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
 nav{background:var(--card);border-right:1px solid var(--ln);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
-nav .logo{font-weight:800;font-size:1.25rem;color:var(--p);padding:4px 10px 16px}
+.navhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 16px}
+nav .logo{font-weight:800;font-size:1.25rem;color:var(--p);padding:4px 10px}
 nav a{display:block;padding:10px 12px;border-radius:12px;color:var(--mut);text-decoration:none;font-weight:600;margin-bottom:2px}
 nav a.on{background:var(--pl);color:var(--p)}
-main{padding:24px;max-width:1000px;width:100%}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(124,92,214,.08)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.stat b{display:block;font-size:1.3rem;font-weight:800}
+main{padding:24px;max-width:1000px;width:100%;min-width:0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(124,92,214,.08);min-width:0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat b{display:block;font-size:1.3rem;font-weight:800;overflow-wrap:anywhere}
 .btn{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--p);color:#fff}
 .btn.s{background:var(--pl);color:var(--p)}.btn.g{background:var(--g);color:#0d2b1d}.btn.o{background:none;border:1px solid var(--ln);color:var(--ink)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--p);outline-offset:2px}
@@ -29,76 +30,81 @@ main{padding:24px;max-width:1000px;width:100%}
 label{display:block;font-weight:600;font-size:.88rem;margin:10px 0 4px}
 input,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit}
 input[type=range]{padding:0;accent-color:var(--p)}
-.f2{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.f2{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
 .bd{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
 .ok{background:var(--gl);color:var(--g)}.wn{background:var(--wl);color:var(--w)}.rk{background:var(--rl);color:var(--r)}.pp{background:var(--pl);color:var(--p)}
 .bar{height:9px;background:var(--pl);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p);border-radius:9px}
 table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--ln)}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .note{background:var(--wl);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:.85rem;border:1px solid var(--w)}
-.hero{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--pl),var(--bg) 60%)}
-.hero .in{max-width:560px;text-align:center}
-.logoBig{font-size:2.6rem;font-weight:800;color:var(--p);letter-spacing:-1px}
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--pl),var(--bg) 60%)}
+.hero .in{max-width:560px;width:100%;text-align:center}
+.hero .house{max-width:100%;height:auto}
+.logoBig{font-size:clamp(2rem,1.4rem + 3vw,2.6rem);font-weight:800;color:var(--p);letter-spacing:-1px}
 .wrap{max-width:520px;margin:0 auto;padding:24px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;z-index:50;display:none;max-width:90vw}
+.score-big{font-size:clamp(2rem,1.6rem + 2vw,2.4rem)!important}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;z-index:50;display:none;max-width:calc(100vw - 32px);width:max-content;text-align:center}
 #modal{position:fixed;inset:0;background:rgba(20,10,40,.55);display:none;place-items:center;z-index:40;padding:16px}
 #modal .card{max-width:560px;width:100%;max-height:85vh;overflow:auto;margin:0}
 pre{white-space:pre-wrap;font:inherit;font-size:.85rem}
 .sp{display:inline-block;width:14px;height:14px;border:2px solid var(--p);border-top-color:transparent;border-radius:50%;animation:r .7s linear infinite;vertical-align:-2px}@keyframes r{to{transform:rotate(360deg)}}
-@media(max-width:800px){.shell{display:block}nav{position:sticky;top:0;height:auto;z-index:10;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--ln)}nav .logo{display:none}nav a{white-space:nowrap;margin:0 2px}main{padding:16px}}
 
 /* =========================================================
-   ANIMASI (tambahan, tidak mengubah tampilan diam)
+   MAGIC UI – Animated Theme Toggler
    ========================================================= */
-.stat b,.num{font-variant-numeric:tabular-nums}
-
-/* --- Animated Theme Toggler (port Magic UI: circular reveal) --- */
-.tt{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:35;width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--p);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 8px 24px rgba(42,33,66,.18);transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s}
-.tt:hover{transform:translateY(-2px) scale(1.07);box-shadow:0 12px 28px rgba(124,92,214,.32)}
+/* CSS dari registry Magic UI */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* Variabel yang diset komponen selama transisi berjalan */
+:root[data-magicui-theme-vt="active"]::view-transition-group(root){animation-duration:var(--magicui-theme-toggle-vt-duration)}
+:root[data-magicui-theme-vt="active"]::view-transition-new(root){clip-path:var(--magicui-theme-vt-clip-from)}
+/* Tampilan tombol (gaya TRUSTCAP) */
+.tt{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--p);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s,background-color .25s}
+.tt svg{width:20px;height:20px;animation:ttin .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes ttin{from{transform:rotate(-120deg) scale(.3);opacity:0}}
 .tt:active{transform:scale(.9)}
 .tt:focus-visible{outline:3px solid var(--p);outline-offset:3px}
-.tt svg{transition:transform .7s cubic-bezier(.4,0,.2,1);transform:rotate(90deg)}
-.tt .core{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.4,0,.2,1)}
-.tt .bite{transition:transform .7s cubic-bezier(.4,0,.2,1);transform:translate(10px,-10px)}
-.tt .rays{transform-box:view-box;transform-origin:12px 12px;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .45s ease}
-:root[data-theme="light"] .tt svg{transform:rotate(-25deg)}
-:root[data-theme="light"] .tt .core{transform:scale(1.7)}
-:root[data-theme="light"] .tt .bite{transform:translate(0,0)}
-:root[data-theme="light"] .tt .rays{opacity:0;transform:rotate(-90deg) scale(.4)}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-.theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease,stroke .45s ease!important}
+.tt-float{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:35;width:44px;height:44px;box-shadow:0 6px 20px rgba(42,33,66,.16)}
 
-/* --- Masuk halaman (stagger) & micro-interaction --- */
+/* =========================================================
+   ANIMASI
+   ========================================================= */
+.stat b,.num{font-variant-numeric:tabular-nums}
 @keyframes up{from{opacity:0;transform:translateY(16px) scale(.985)}}
 @keyframes fadein{from{opacity:0}}
 @keyframes fadeout{to{opacity:0}}
 .rv{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 55ms)}
 .card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.grid>.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(124,92,214,.16)}
 .btn{transition:transform .18s ease,box-shadow .25s ease,filter .2s ease}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(124,92,214,.28);filter:brightness(1.05)}
-.btn:active{transform:translateY(0) scale(.97);box-shadow:none}
+.btn:active{transform:scale(.97);box-shadow:none}
 .btn:disabled{transform:none;box-shadow:none;cursor:wait}
 nav a{transition:background-color .25s,color .25s}
 @keyframes navon{from{background:transparent;color:var(--mut)}}
 nav a.on{animation:navon .4s ease}
+/* Efek hover hanya untuk perangkat yang punya hover (bukan layar sentuh) */
+@media(hover:hover){
+ .grid>.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(124,92,214,.16)}
+ .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(124,92,214,.28);filter:brightness(1.05)}
+ .btn:active{transform:translateY(0) scale(.97)}
+ .tt:hover{transform:rotate(15deg) scale(1.07);box-shadow:0 8px 20px rgba(124,92,214,.25)}
+ nav a:not(.on):hover{background:var(--bg);color:var(--ink)}
+ .cd:hover{transform:scale(1.7)}
+ .cb:hover{opacity:.75}
+}
 
-/* --- Grafik --- */
+/* Grafik */
 @keyframes draw{from{stroke-dashoffset:1.05}}
 .cl{stroke-dasharray:1 2;animation:draw 1.2s cubic-bezier(.6,.05,.3,1) backwards}
 @keyframes pop{from{transform:scale(0);opacity:0}}
 .cd{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,.9,.3,1.5) backwards;transition:transform .2s}
-.cd:hover{transform:scale(1.7)}
 @keyframes grow{from{transform:scaleY(0)}}
 .cb{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.8,.2,1) backwards;transition:opacity .2s}
-.cb:hover{opacity:.75}
 @keyframes sring{from{stroke-dasharray:0 339.3}}
 .sring{animation:sring 1.4s cubic-bezier(.3,.7,.2,1) .25s backwards}
 @keyframes fill{from{width:0}}
 .bar i{animation:fill 1s cubic-bezier(.3,.7,.2,1) backwards}
 
-/* --- Ilustrasi splash --- */
+/* Ilustrasi splash */
 .house .h-base{transform-box:fill-box;transform-origin:50% 100%;animation:grow .6s cubic-bezier(.2,.8,.2,1) .25s backwards}
 .house .h-roof{transform-box:fill-box;transform-origin:50% 100%;animation:roof .7s cubic-bezier(.2,.9,.3,1.3) .45s backwards}
 @keyframes roof{from{transform:translateY(-24px);opacity:0}}
@@ -107,7 +113,7 @@ nav a.on{animation:navon .4s ease}
 .house .bob{animation:bob 4.5s ease-in-out 1.5s infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
 
-/* --- Modal & toast --- */
+/* Modal & toast */
 #modal{animation:fadein .22s ease}
 #modal .card{animation:pop2 .35s cubic-bezier(.2,.9,.3,1.25)}
 @keyframes pop2{from{opacity:0;transform:translateY(14px) scale(.94)}}
@@ -119,6 +125,59 @@ nav a.on{animation:navon .4s ease}
 #toast.out{animation:toastout .25s ease forwards}
 @keyframes toastout{to{opacity:0;transform:translate(-50%,10px)}}
 
-/* Ruang untuk tombol tema di layar kecil */
-@media(max-width:800px){main{padding-bottom:88px}.wrap{padding-bottom:88px}#toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+/* =========================================================
+   RESPONSIF
+   ========================================================= */
+/* Tablet / laptop kecil */
+@media(max-width:1024px){
+ .shell{grid-template-columns:200px minmax(0,1fr)}
+ nav{padding:18px 10px}
+ main{padding:20px}
+}
+
+/* Ponsel & tablet portrait: sidebar menjadi bar atas yang bisa digeser */
+@media(max-width:800px){
+ .shell{display:block}
+ nav{position:sticky;top:0;height:auto;z-index:10;display:flex;align-items:center;gap:6px;overflow:visible;padding:8px 10px 8px 0;border-right:0;border-bottom:1px solid var(--ln)}
+ .navhead{order:2;padding:0}
+ nav .logo{display:none}
+ .navlinks{order:1;flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;padding:0 10px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 16px),transparent)}
+ .navlinks::-webkit-scrollbar{display:none}
+ nav a{white-space:nowrap;margin:0;scroll-snap-align:center;display:flex;align-items:center;min-height:40px}
+ main{padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+ .scroll table{min-width:520px}
+ .tt-float{width:42px;height:42px}
+}
+
+/* Ponsel */
+@media(max-width:560px){
+ body{font-size:14.5px}
+ main{padding:14px 14px calc(24px + env(safe-area-inset-bottom,0px))}
+ .wrap{padding:72px 16px 24px}
+ .hero{padding:72px 16px 32px}
+ .card{padding:14px;border-radius:16px;margin-bottom:12px}
+ .grid{gap:10px}
+ .stat b{font-size:1.15rem}
+ /* Input 16px agar iOS tidak auto-zoom */
+ input,select{font-size:16px}
+ input[type=range]{height:28px}
+ /* Tombol di dalam kartu memenuhi lebar agar mudah disentuh */
+ .card .row>.btn{flex:1 1 auto;text-align:center}
+ .score-card{justify-content:center;text-align:center}
+ .score-card>div{flex:1 1 220px}
+ /* Modal menjadi bottom sheet */
+ #modal{place-items:end center;padding:0}
+ #modal .card{max-width:none;border-radius:20px 20px 0 0;max-height:88vh;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));animation-name:sheet}
+ #modal.out .card{animation-name:sheetout}
+ #toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+}
+@keyframes sheet{from{transform:translateY(100%)}}
+@keyframes sheetout{to{transform:translateY(100%)}}
+
+/* Layar sangat kecil */
+@media(max-width:360px){
+ .tabs{flex-direction:column}
+ .logoBig{letter-spacing:0}
+}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

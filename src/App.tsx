@@ -1,9 +1,8 @@
 import { Fragment, useLayoutEffect, type ComponentType } from 'react'
 import { useHash, useStore } from '@/lib/store'
 import { reveal } from '@/lib/motion'
-import { Shell } from '@/components/Common'
+import { Shell, ThemeToggle } from '@/components/Common'
 import { Modal, Toast } from '@/components/Overlays'
-import { AnimatedThemeToggler } from '@/components/ui/animated-theme-toggler'
 import Splash from '@/pages/Splash'
 import Auth from '@/pages/Auth'
 import Onboard from '@/pages/Onboard'
@@ -52,6 +51,7 @@ export default function App() {
       {BARE.includes(r) ? (
         <Fragment key={r}>
           <Page />
+          <ThemeToggle floating />
         </Fragment>
       ) : (
         <Shell route={r}>
@@ -60,7 +60,6 @@ export default function App() {
       )}
       <Toast />
       <Modal />
-      <AnimatedThemeToggler />
     </>
   )
 }

@@ -51,7 +51,7 @@ export default function Skor() {
   return (
     <>
       <h2>Skor Kredit Alternatif</h2>
-      <div className="card row" style={{ gap: 24 }}>
+      <div className="card row score-card" style={{ gap: 24 }}>
         <svg viewBox="0 0 130 130" width="150" role="img" aria-label={`Skor ${c.score} dari 100`}>
           <circle cx="65" cy="65" r="54" fill="none" stroke="var(--pl)" strokeWidth="12" />
           <circle

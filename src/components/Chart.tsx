@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react'
 import { J, R } from '@/lib/format'
 
 export interface Series {
@@ -9,8 +10,21 @@ const CS = ['var(--p)', 'var(--g)', 'var(--w)']
 
 /** Grafik SVG (geometri sama dengan versi asli) + animasi garis/batang/titik. */
 export function Chart({ lb, ser, type = 'line' }: { lb: string[]; ser: Series[]; type?: 'line' | 'bar' }) {
-  const W = 440,
-    H = 180,
+  // Bila kartu grafik sempit (ponsel/tablet), kanvas dibuat lebih sempit agar teks sumbu tetap terbaca
+  const box = useRef<HTMLDivElement>(null)
+  const [cw, setCw] = useState(0)
+  useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    setCw(el.clientWidth)
+    const ro = new ResizeObserver(([e]) => setCw(e.contentRect.width))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const narrow = cw > 0 && cw < 380
+  const W = narrow ? 330 : 440,
+    H = narrow ? 200 : 180,
+    fs = narrow ? 10 : 9,
     p = 28,
     n = lb.length,
     all = ser.flatMap((s) => s.d),
@@ -21,21 +35,21 @@ export function Chart({ lb, ser, type = 'line' }: { lb: string[]; ser: Series[];
     fm = (v: number) => (mx < 1e5 ? Math.round(v).toLocaleString('id-ID') : R(v))
 
   return (
-    <>
+    <div ref={box}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Grafik">
         {[0, 0.5, 1].map((f) => {
           const y = H - 24 - f * (H - 44)
           return (
             <g key={f}>
               <line x1={p} x2={W - 8} y1={y} y2={y} stroke="var(--ln)" />
-              <text x="2" y={y + 3} fontSize="9" fill="var(--mut)">
+              <text x="2" y={y + 3} fontSize={fs} fill="var(--mut)">
                 {J(mn + (mx - mn) * f)}
               </text>
             </g>
           )
         })}
         {lb.map((l, i) => (
-          <text key={i} x={p + gw * (i + 0.5)} y={H - 8} fontSize="9" textAnchor="middle" fill="var(--mut)">
+          <text key={i} x={p + gw * (i + 0.5)} y={H - 8} fontSize={fs} textAnchor="middle" fill="var(--mut)">
             {l}
           </text>
         ))}
@@ -98,6 +112,6 @@ export function Chart({ lb, ser, type = 'line' }: { lb: string[]; ser: Series[];
           </span>
         ))}
       </div>
-    </>
+    </div>
   )
 }

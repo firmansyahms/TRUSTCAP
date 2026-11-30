@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>TRUSTCAP – Alternative Credit Scoring Platform</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Set tema sebelum render agar tidak berkedip -->
+    <!-- Set kelas .dark sebelum render agar tidak berkedip (kunci "theme" dipakai Magic UI AnimatedThemeToggler) -->
     <script>
       (function () {
         var t
-        try { t = localStorage.getItem('trustcap_theme') } catch (e) {}
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        document.documentElement.setAttribute('data-theme', t)
+        try { t = localStorage.getItem('theme') || localStorage.getItem('trustcap_theme') } catch (e) {}
+        var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) document.documentElement.classList.add('dark')
       })()
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
