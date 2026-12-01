@@ -48,7 +48,7 @@ export default function Akun() {
           ) : (
             <p className="mut">Belum diisi.</p>
           )}
-          <a className="btn s" href="#onboard" style={{ textDecoration: 'none' }}>
+          <a className="btn s" href="#onboard" style={{ marginTop: 10 }}>
             Ubah profil usaha
           </a>
         </div>
